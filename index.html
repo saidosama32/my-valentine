@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffdeeb;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        h1 { color: #d63384; font-size: 26px; margin-bottom: 20px; }
+        p { color: #555; font-size: 18px; line-height: 1.6; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-yes { background-color: #ff4d6d; color: white; }
+        .btn-no { background-color: #f8f9fa; color: #555; position: relative; }
+
+        .hidden { display: none; }
+
+        .gift-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .gift {
+            background: #ffb3c1;
+            padding: 20px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .gift:hover { transform: scale(1.05); background: #ff8fa3; }
+
+        .final-note {
+            background: #fff9c4;
+            padding: 25px;
+            border-left: 6px solid #ffd54f;
+            text-align: left;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        img { width: 120px; margin-bottom: 15px; border-radius: 10px; }
+        
+        .back-btn {
+            margin-top: 20px;
+            background: none;
+            color: #d63384;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="container">
+        <img src="Milk and Mocha.jfif" alt="cute cat">
+        <h1>Hey beautiful, <br>Will you be my Valentine?</h1>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="nextStep(2)">Yes, of course!</button>
+            <button id="noBtn" class="btn-no">No thank you</button>
+        </div>
+    </div>
+
+    <div id="step2" class="container hidden">
+        <h1>Yeah! You said yes! ❤️</h1>
+        <p>I made all these for you, pick one:</p>
+        <div class="gift-box">
+            <div class="gift" onclick="showGift('A bouquet of virtual roses for the most beautiful rose in the world! 🌹')">Gift 1</div>
+            <div class="gift" onclick="showGift('A million virtual hugs and kisses! Check the next page for more.. 🤗')">Gift 2</div>
+            <div class="gift" onclick="showGift('You are mu fav person of all time thanks for making my life better and may god write us a beautiful end of this wonderful story love u ❤️')">Gift 3</div>
+        </div>
+        <button class="btn-yes" style="margin-top: 25px;" onclick="nextStep(4)">Read My Final Letter</button>
+    </div>
+
+    <div id="step3" class="container hidden">
+        <img src="img.jpg.jfif" style="width: 150px;">
+        <h2 id="giftText" style="color: #ff4d6d;"></h2>
+        <button class="back-btn" onclick="nextStep(2)">← Go back to gifts</button>
+    </div>
+
+    <div id="step4" class="container hidden">
+        <div class="final-note">
+            <h3 style="margin-top:0;">To the love of my life,</h3>
+            <p>You make my life so meaningful and I am so lucky to have you as my valentine this year. I love you wholeheartedly and I can't wait to continue loving you for the rest of my life.</p>
+            <p>I know I tell you this every day, but you are literally the most beautiful girl I know. Anyways, I love you.</p>
+            <p><strong>Always, Forever.</strong></p>
+        </div>
+        <button class="back-btn" onclick="nextStep(2)">← Back</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        // Logic for "No" button to dodge the mouse
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed'; // Switching to fixed for free movement
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        function nextStep(step) {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+        }
+
+        function showGift(message) {
+            document.getElementById('giftText').innerText = message;
+            nextStep(3);
+        }
+    </script>
+</body>
+</html>
